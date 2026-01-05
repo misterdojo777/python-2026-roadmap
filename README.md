@@ -1,4 +1,4 @@
-# Python 2025 Foundation Course
+# Python 2026 Foundation Course
 
 A modern, production-focused Python learning path designed to take you from zero to building real-world applications.
 
@@ -29,11 +29,10 @@ This course teaches Python the way professional developers use it:
 - List/dict/set comprehensions
 - Decorators and wrappers
 - Generics and advanced typing (TypeVar, Protocol)
-- Regular expressions and string manipulation
-- Enums and structural pattern matching
+- Enums and pattern matching
 
 **📖 Time**: ~12-15 hours
-**📍 Start here**: `0_setup/README.md` → `1_foundation/a_core/`
+**📍 Start here**: `0_origins/README.md` → `1_foundation/a_core/`
 
 ---
 
@@ -62,6 +61,10 @@ This course teaches Python the way professional developers use it:
 - **03_system_tasks** — Professional logging, scheduling, and health checks
 - **04_capstone** — Integrated, modular automation service
 
+#### **b_file_tools/** — Production file management utilities
+- **File Organizer** — Automatically organize files by type with duplicate detection
+- **File Cleaner** — Advanced file cleanup with workflow automation
+- Ready-to-use tools for daily file management
 
 #### **b_production_api/** — Full-stack web development
 - **01_setup_docker** — Docker basics, docker-compose, environments
@@ -80,7 +83,7 @@ This course teaches Python the way professional developers use it:
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Python 3.14+ installed
+- Python 3.12+ installed
 - Basic terminal/command-line familiarity
 - A code editor (VS Code, PyCharm, or similar)
 
@@ -101,7 +104,7 @@ powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 uv sync
 
 # 4. Verify setup
-uv run python --version  # Should show Python 3.14+
+uv run python --version  # Should show Python 3.12+
 uv run ruff --version
 uv run mypy --version
 uv run pytest --version
@@ -111,7 +114,7 @@ uv run pytest --version
 
 ```bash
 # Read the setup guide first
-cat main/0_setup/README.md
+cat main/0_origins/README.md
 
 # Then start with Foundation Core
 cd main/1_foundation/a_core
@@ -165,7 +168,7 @@ mypy .              # Type checking
 START
   ↓
 ┌─────────────────────────────────────┐
-│  0_setup/                           │
+│  0_origins/                         │
 │  • Terminal & REPL guide            │
 │  • Environment setup                │
 └─────────────────────────────────────┘
@@ -180,7 +183,7 @@ START
 │                                     │
 │  b_advanced/                        │
 │  • Comprehensions → Decorators      │
-│  • Generics → Regex → Enums         │
+│  • Generics → Enums                │
 └─────────────────────────────────────┘
   ↓
 ┌─────────────────────────────────────┐
@@ -201,6 +204,10 @@ START
 │  a_automations/                     │
 │  • File mgmt → Data ETL             │
 │  • System tasks → Scheduling        │
+│                                     │
+│  b_file_tools/                      │
+│  • File organizer & cleaner          │
+│  • Production utilities             │
 │                                     │
 │  b_production_api/                  │
 │  • Docker → FastAPI → Database      │
@@ -241,7 +248,7 @@ START
 
 | Category | Tools |
 |----------|-------|
-| **Language** | Python 3.14+ |
+| **Language** | Python 3.12+ |
 | **Package Manager** | uv |
 | **Code Quality** | ruff (linting), mypy (type checking) |
 | **Testing** | pytest |
@@ -318,7 +325,7 @@ By the end of this course, you will:
 ```
 python-zero-to-hero/
 ├── main/
-│   ├── 0_setup/                    # ← Start here
+│   ├── 0_origins/                  # ← Start here
 │   ├── 1_foundation/
 │   │   ├── a_core/                 # Variables → Classes
 │   │   └── b_advanced/             # Comprehensions → Enums
@@ -336,6 +343,7 @@ python-zero-to-hero/
 │       │   ├── 03_system_tasks/
 │       │   └── 04_capstone/
 
+│       ├── b_file_tools/               # Production file management tools
 │       └── b_production_api/
 │           ├── 01_setup_docker/
 │           ├── 02_fastapi_core/
@@ -370,8 +378,8 @@ Yes, but follow the progression. Each layer builds on the previous. Don't jump t
 4. Search documentation
 5. Ask for help with specific error messages
 
-### Why Python 3.14+?
-We teach modern Python with the latest features. If you're on 3.12+, most will work, but update for full compatibility.
+### Why Python 3.12+?
+We teach modern Python with the latest features. If you're on an earlier version, update for full compatibility.
 
 ### Where are the solutions?
 This course teaches problem-solving. Files have hints and comprehensive comments, but you must implement solutions yourself.
@@ -409,10 +417,10 @@ This course teaches problem-solving. Files have hints and comprehensive comments
 
 ```bash
 # 1. Read the setup guide
-cat main/0_setup/README.md
+cat main/0_origins/README.md
 
 # 2. Understand the REPL
-python main/0_setup/repl_guide.py
+python main/0_origins/02_interpreter.py
 
 # 3. Begin Foundation Core
 cd main/1_foundation/a_core
@@ -424,5 +432,5 @@ python 01_variables_types.py
 
 ---
 
-*Course Version: 2025.1*
-*Updated: 2025-11 (OpenSpec Refactor)*
+*Course Version: 2026.1*
+*Updated: 2026-01 (Structure Updates)*
