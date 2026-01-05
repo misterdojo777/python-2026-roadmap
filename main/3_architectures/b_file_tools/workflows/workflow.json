@@ -1,0 +1,127 @@
+{
+  "name": "Default Cleanup Routine",
+  "version": "1.0.0",
+  "description": "General cleanup routine with multiple operations",
+  "dry_run": true,
+  "stop_on_error": false,
+
+  "settings": {
+    "recursive": true,
+    "confirm_each_operation": false
+  },
+
+  "categories": {
+    "Documents": {
+      "extensions": [".pdf", ".docx", ".txt", ".xlsx", ".pptx", ".csv", ".md", ".rtf", ".eml"],
+      "min_size_kb": 0,
+      "max_size_mb": null,
+      "description": "Document files and emails"
+    },
+    "Images": {
+      "extensions": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".psd", ".tiff", ".bmp", ".pur"],
+      "min_size_kb": 0,
+      "max_size_mb": null,
+      "description": "Image files"
+    },
+    "Videos": {
+      "extensions": [".mp4", ".mov", ".avi", ".mkv", ".wmv", ".flv", ".webm"],
+      "min_size_kb": 0,
+      "max_size_mb": null,
+      "description": "Video files"
+    },
+    "Music": {
+      "extensions": [".mp3", ".wav", ".flac", ".midi", ".xml", ".ogg", ".m4a", ".mid"],
+      "min_size_kb": 0,
+      "max_size_mb": null,
+      "description": "Audio files"
+    },
+    "Code": {
+      "extensions": [".py", ".js", ".html", ".css", ".json", ".ipynb", ".yml", ".yaml", ".sql", ".sh", ".bat", ".ts"],
+      "min_size_kb": 0,
+      "max_size_mb": null,
+      "description": "Code and configuration files"
+    },
+    "Archives": {
+      "extensions": [".zip", ".tar", ".gz", ".rar", ".7z", ".exe", ".msi", ".lnk"],
+      "min_size_kb": 0,
+      "max_size_mb": null,
+      "description": "Archives, installers, and shortcuts"
+    }
+  },
+
+  "targets": {
+    "include_directories": [],
+    "exclude_directories": [
+      ".git",
+      ".svn",
+      ".hg",
+      "__pycache__",
+      "node_modules",
+      ".venv",
+      "venv",
+      "env",
+      "logs"
+    ],
+    "include_patterns": [],
+    "exclude_patterns": [
+      "keep_*",
+      "backup_*",
+      "dont_delete_*"
+    ]
+  },
+
+  "operations": [
+    {
+      "id": "op_01",
+      "type": "remove_old_files",
+      "name": "Remove Old Files",
+      "description": "Delete files older than 30 days",
+      "depends_on": [],
+      "targets": {
+        "categories": []
+      },
+      "config": {
+        "days": 30,
+        "extensions": []
+      }
+    },
+    {
+      "id": "op_02",
+      "type": "clean_temporary_files",
+      "name": "Clean Temporary Files",
+      "description": "Remove temporary and cache files",
+      "depends_on": ["op_01"],
+      "targets": {
+        "patterns": [".tmp", ".cache", "~*", ".bak", ".temp"]
+      },
+      "config": {}
+    },
+    {
+      "id": "op_03",
+      "type": "delete_empty_folders",
+      "name": "Delete Empty Folders",
+      "description": "Remove empty directories",
+      "depends_on": ["op_01", "op_02"],
+      "targets": {},
+      "config": {}
+    },
+    {
+      "id": "op_04",
+      "type": "clean_download_folder",
+      "name": "Clean Download Folder",
+      "description": "Remove incomplete downloads",
+      "depends_on": ["op_03"],
+      "targets": {},
+      "config": {}
+    },
+    {
+      "id": "op_05",
+      "type": "clean_thumbnails",
+      "name": "Clean Thumbnails",
+      "description": "Remove thumbnail and cache files",
+      "depends_on": ["op_04"],
+      "targets": {},
+      "config": {}
+    }
+  ]
+}

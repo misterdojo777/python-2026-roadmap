@@ -1,0 +1,62 @@
+{
+  "name": "Custom Cleanup A",
+  "version": "1.0.0",
+  "description": "Remove old files from Downloads and clean temp files",
+  "dry_run": true,
+  "stop_on_error": false,
+
+  "settings": {
+    "recursive": false,
+    "confirm_each_operation": false
+  },
+
+  "categories": {
+    "Downloads": {
+      "extensions": [".pdf", ".zip", ".exe", ".mp4", ".jpg", ".png"],
+      "min_size_kb": 0,
+      "max_size_mb": null,
+      "description": "Common download file types"
+    }
+  },
+
+  "targets": {
+    "include_directories": ["Downloads"],
+    "exclude_directories": [
+      ".git",
+      ".venv",
+      "logs"
+    ],
+    "exclude_patterns": [
+      "keep_*"
+    ]
+  },
+
+  "operations": [
+    {
+      "id": "cleanup_downloads",
+      "type": "remove_old_files",
+      "name": "Clean Old Downloads",
+      "description": "Delete downloads older than 30 days",
+      "depends_on": [],
+      "targets": {
+        "categories": ["Downloads"]
+      },
+      "config": {
+        "days": 30
+      }
+    },
+    {
+      "id": "clean_temp",
+      "type": "clean_temporary_files",
+      "name": "Clean Temp Files",
+      "description": "Remove temporary files from Downloads",
+      "depends_on": ["cleanup_downloads"],
+      "targets": {
+        "directories": ["Downloads"]
+      },
+      "config": {
+        "patterns": [".tmp", ".cache", ".part"]
+      }
+    }
+  ]
+}

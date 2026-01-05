@@ -1,0 +1,66 @@
+{
+  "cleanroom_name": "cleanroom",
+  "delete_lnks": false,
+  "keep_newest_duplicate": true,
+  "confirmation_required": true,
+  "min_file_size_bytes": 1,
+  "categories": [
+    {
+      "name": "Documents",
+      "extensions": [
+        ".pdf", ".docx", ".txt", ".xlsx",
+        ".pptx", ".csv", ".md", ".rtf", ".eml"
+      ],
+      "description": "Document files and emails"
+    },
+    {
+      "name": "Images",
+      "extensions": [
+        ".jpg", ".jpeg", ".png", ".gif",
+        ".webp", ".psd", ".tiff", ".bmp", ".pur"
+      ],
+      "description": "Image files"
+    },
+    {
+      "name": "Videos",
+      "extensions": [
+        ".mp4", ".mov", ".avi", ".mkv",
+        ".wmv", ".flv", ".webm"
+      ],
+      "description": "Video files"
+    },
+    {
+      "name": "Music",
+      "extensions": [
+        ".mp3", ".wav", ".flac", ".midi",
+        ".xml", ".ogg", ".m4a", ".mid"
+      ],
+      "description": "Audio files"
+    },
+    {
+      "name": "Code",
+      "extensions": [
+        ".py", ".js", ".html", ".css",
+        ".json", ".ipynb", ".yml", ".yaml",
+        ".sql", ".sh", ".bat", ".ts"
+      ],
+      "description": "Code and configuration files"
+    },
+    {
+      "name": "3D",
+      "extensions": [
+        ".blend", ".3ds", ".max", ".ma",
+        ".mb", ".sbs", ".fbx", ".obj"
+      ],
+      "description": "3D model files"
+    },
+    {
+      "name": "Archives",
+      "extensions": [
+        ".zip", ".tar", ".gz", ".rar",
+        ".7z", ".exe", ".msi", ".lnk"
+      ],
+      "description": "Archives, installers, and shortcuts"
+    }
+  ]
+}

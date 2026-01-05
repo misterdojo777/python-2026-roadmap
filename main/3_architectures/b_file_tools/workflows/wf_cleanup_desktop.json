@@ -1,0 +1,79 @@
+{
+  "name": "Desktop Cleanup",
+  "version": "1.0.0",
+  "description": "Organize and clean Desktop folder",
+  "dry_run": true,
+  "stop_on_error": false,
+
+  "settings": {
+    "recursive": false,
+    "confirm_each_operation": false
+  },
+
+  "categories": {
+    "Documents": {
+      "extensions": [".pdf", ".docx", ".txt", ".xlsx", ".pptx", ".csv", ".md", ".eml"],
+      "min_size_kb": 0,
+      "max_size_mb": null
+    },
+    "Images": {
+      "extensions": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".psd", ".pur"],
+      "min_size_kb": 0,
+      "max_size_mb": 50
+    },
+    "Archives": {
+      "extensions": [".zip", ".tar", ".gz", ".rar", ".7z", ".exe", ".lnk"],
+      "min_size_kb": 0,
+      "max_size_mb": null
+    }
+  },
+
+  "targets": {
+    "include_directories": ["Desktop"],
+    "exclude_directories": [],
+    "exclude_patterns": [
+      "keep_*"
+    ]
+  },
+
+  "operations": [
+    {
+      "id": "remove_old_desktop",
+      "type": "remove_old_files",
+      "name": "Remove Old Desktop Files",
+      "description": "Delete files older than 90 days",
+      "depends_on": [],
+      "targets": {
+        "categories": ["Documents", "Images", "Archives"]
+      },
+      "config": {
+        "days": 90
+      }
+    },
+    {
+      "id": "clean_temp_desktop",
+      "type": "clean_temporary_files",
+      "name": "Clean Temp Files",
+      "description": "Remove temporary files",
+      "depends_on": ["remove_old_desktop"],
+      "targets": {
+        "directories": ["Desktop"]
+      },
+      "config": {}
+    },
+    {
+      "id": "find_dups_desktop",
+      "type": "find_duplicates_recursive",
+      "name": "Find Duplicates",
+      "description": "Scan for duplicate files",
+      "depends_on": ["clean_temp_desktop"],
+      "targets": {
+        "directories": ["Desktop"],
+        "recursive": true
+      },
+      "config": {
+        "keep_newest": true
+      }
+    }
+  ]
+}

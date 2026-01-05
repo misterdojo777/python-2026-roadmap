@@ -1,0 +1,70 @@
+{
+  "name": "Downloads Folder Cleanup",
+  "version": "1.0.0",
+  "description": "Clean incomplete downloads, remove old files, and clear temp files",
+  "dry_run": true,
+  "stop_on_error": false,
+
+  "settings": {
+    "recursive": true,
+    "confirm_each_operation": false
+  },
+
+  "categories": {
+    "Downloads": {
+      "extensions": [".pdf", ".zip", ".exe", ".mp4", ".mov", ".avi", ".mkv", ".jpg", ".jpeg", ".png", ".gif", ".webp"],
+      "min_size_kb": 0,
+      "max_size_mb": null,
+      "description": "Download file types"
+    }
+  },
+
+  "targets": {
+    "include_directories": ["Downloads"],
+    "exclude_patterns": [
+      "in_progress_*",
+      "downloading_*"
+    ]
+  },
+
+  "operations": [
+    {
+      "id": "clean_incomplete",
+      "type": "clean_download_folder",
+      "name": "Remove Incomplete Downloads",
+      "description": "Remove partial and corrupted downloads",
+      "depends_on": [],
+      "targets": {
+        "directories": ["Downloads"]
+      },
+      "config": {
+        "patterns": [".crdownload", ".part", ".download", ".partial", ".utpart"]
+      }
+    },
+    {
+      "id": "remove_old",
+      "type": "remove_old_files",
+      "name": "Remove Old Downloads",
+      "description": "Delete downloads older than 60 days",
+      "depends_on": ["clean_incomplete"],
+      "targets": {
+        "categories": ["Downloads"]
+      },
+      "config": {
+        "days": 60
+      }
+    },
+    {
+      "id": "clean_thumbs",
+      "type": "clean_thumbnails",
+      "name": "Clean Thumbnails in Downloads",
+      "description": "Remove thumbnail cache files",
+      "depends_on": ["remove_old"],
+      "targets": {
+        "directories": ["Downloads"],
+        "recursive": true
+      },
+      "config": {}
+    }
+  ]
+}
